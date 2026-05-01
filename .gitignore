@@ -1,0 +1,59 @@
+# Dependencias de Node
+node_modules/
+
+# Variables de entorno
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Builds del frontend
+dist/
+build/
+
+# Caché
+.cache/
+.vite/
+.next/
+.nuxt/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+.history/
+
+# JetBrains
+.idea/
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Coverage / testing
+coverage/
+
+# MySQL dumps temporales
+*.sql~
+*.dump
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z
+
+# Configuración local
+*.local

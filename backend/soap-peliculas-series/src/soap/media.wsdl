@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions 
+  name="MediaService"
+  targetNamespace="http://www.gestor-multimedia.com/media/wsdl"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://www.gestor-multimedia.com/media/wsdl"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+
+  <types>
+    <xsd:schema targetNamespace="http://www.gestor-multimedia.com/media/wsdl">
+
+      <!-- LISTAR PELICULAS -->
+      <xsd:element name="listarPeliculas">
+        <xsd:complexType>
+          <xsd:sequence/>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="listarPeliculasResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="dataJson" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- BUSCAR PELICULA -->
+      <xsd:element name="buscarPelicula">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="titulo" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="buscarPeliculaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="titulo" type="xsd:string"/>
+            <xsd:element name="descripcion" type="xsd:string"/>
+            <xsd:element name="genero" type="xsd:string"/>
+            <xsd:element name="director" type="xsd:string"/>
+            <xsd:element name="anio" type="xsd:int"/>
+            <xsd:element name="imagen_url" type="xsd:string"/>
+            <xsd:element name="rating" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- CREAR PELICULA -->
+      <xsd:element name="crearPelicula">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="titulo" type="xsd:string"/>
+            <xsd:element name="descripcion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="genero" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="director" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="anio" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="imagen_url" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="rating" type="xsd:float" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="crearPeliculaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- ACTUALIZAR PELICULA -->
+      <xsd:element name="actualizarPelicula">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="titulo" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="descripcion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="genero" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="director" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="anio" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="imagen_url" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="rating" type="xsd:float" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="actualizarPeliculaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- ELIMINAR PELICULA -->
+      <xsd:element name="eliminarPelicula">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="eliminarPeliculaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- LISTAR SERIES -->
+      <xsd:element name="listarSeries">
+        <xsd:complexType>
+          <xsd:sequence/>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="listarSeriesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="dataJson" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- BUSCAR SERIE -->
+      <xsd:element name="buscarSerie">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="titulo" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="buscarSerieResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="titulo" type="xsd:string"/>
+            <xsd:element name="descripcion" type="xsd:string"/>
+            <xsd:element name="genero" type="xsd:string"/>
+            <xsd:element name="temporadas" type="xsd:int"/>
+            <xsd:element name="anio_inicio" type="xsd:int"/>
+            <xsd:element name="anio_fin" type="xsd:int"/>
+            <xsd:element name="imagen_url" type="xsd:string"/>
+            <xsd:element name="rating" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- CREAR SERIE -->
+      <xsd:element name="crearSerie">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="titulo" type="xsd:string"/>
+            <xsd:element name="descripcion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="genero" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="temporadas" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="anio_inicio" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="anio_fin" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="imagen_url" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="rating" type="xsd:float" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="crearSerieResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- ACTUALIZAR SERIE -->
+      <xsd:element name="actualizarSerie">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="titulo" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="descripcion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="genero" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="temporadas" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="anio_inicio" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="anio_fin" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="imagen_url" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="rating" type="xsd:float" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="actualizarSerieResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- ELIMINAR SERIE -->
+      <xsd:element name="eliminarSerie">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="eliminarSerieResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ok" type="xsd:boolean"/>
+            <xsd:element name="mensaje" type="xsd:string"/>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- MESSAGES PELICULAS -->
+  <message name="listarPeliculasRequest">
+    <part name="parameters" element="tns:listarPeliculas"/>
+  </message>
+
+  <message name="listarPeliculasResponse">
+    <part name="parameters" element="tns:listarPeliculasResponse"/>
+  </message>
+
+  <message name="buscarPeliculaRequest">
+    <part name="parameters" element="tns:buscarPelicula"/>
+  </message>
+
+  <message name="buscarPeliculaResponse">
+    <part name="parameters" element="tns:buscarPeliculaResponse"/>
+  </message>
+
+  <message name="crearPeliculaRequest">
+    <part name="parameters" element="tns:crearPelicula"/>
+  </message>
+
+  <message name="crearPeliculaResponse">
+    <part name="parameters" element="tns:crearPeliculaResponse"/>
+  </message>
+
+  <message name="actualizarPeliculaRequest">
+    <part name="parameters" element="tns:actualizarPelicula"/>
+  </message>
+
+  <message name="actualizarPeliculaResponse">
+    <part name="parameters" element="tns:actualizarPeliculaResponse"/>
+  </message>
+
+  <message name="eliminarPeliculaRequest">
+    <part name="parameters" element="tns:eliminarPelicula"/>
+  </message>
+
+  <message name="eliminarPeliculaResponse">
+    <part name="parameters" element="tns:eliminarPeliculaResponse"/>
+  </message>
+
+  <!-- MESSAGES SERIES -->
+  <message name="listarSeriesRequest">
+    <part name="parameters" element="tns:listarSeries"/>
+  </message>
+
+  <message name="listarSeriesResponse">
+    <part name="parameters" element="tns:listarSeriesResponse"/>
+  </message>
+
+  <message name="buscarSerieRequest">
+    <part name="parameters" element="tns:buscarSerie"/>
+  </message>
+
+  <message name="buscarSerieResponse">
+    <part name="parameters" element="tns:buscarSerieResponse"/>
+  </message>
+
+  <message name="crearSerieRequest">
+    <part name="parameters" element="tns:crearSerie"/>
+  </message>
+
+  <message name="crearSerieResponse">
+    <part name="parameters" element="tns:crearSerieResponse"/>
+  </message>
+
+  <message name="actualizarSerieRequest">
+    <part name="parameters" element="tns:actualizarSerie"/>
+  </message>
+
+  <message name="actualizarSerieResponse">
+    <part name="parameters" element="tns:actualizarSerieResponse"/>
+  </message>
+
+  <message name="eliminarSerieRequest">
+    <part name="parameters" element="tns:eliminarSerie"/>
+  </message>
+
+  <message name="eliminarSerieResponse">
+    <part name="parameters" element="tns:eliminarSerieResponse"/>
+  </message>
+
+  <!-- PORT TYPE -->
+  <portType name="MediaPortType">
+
+    <operation name="listarPeliculas">
+      <input message="tns:listarPeliculasRequest"/>
+      <output message="tns:listarPeliculasResponse"/>
+    </operation>
+
+    <operation name="buscarPelicula">
+      <input message="tns:buscarPeliculaRequest"/>
+      <output message="tns:buscarPeliculaResponse"/>
+    </operation>
+
+    <operation name="crearPelicula">
+      <input message="tns:crearPeliculaRequest"/>
+      <output message="tns:crearPeliculaResponse"/>
+    </operation>
+
+    <operation name="actualizarPelicula">
+      <input message="tns:actualizarPeliculaRequest"/>
+      <output message="tns:actualizarPeliculaResponse"/>
+    </operation>
+
+    <operation name="eliminarPelicula">
+      <input message="tns:eliminarPeliculaRequest"/>
+      <output message="tns:eliminarPeliculaResponse"/>
+    </operation>
+
+    <operation name="listarSeries">
+      <input message="tns:listarSeriesRequest"/>
+      <output message="tns:listarSeriesResponse"/>
+    </operation>
+
+    <operation name="buscarSerie">
+      <input message="tns:buscarSerieRequest"/>
+      <output message="tns:buscarSerieResponse"/>
+    </operation>
+
+    <operation name="crearSerie">
+      <input message="tns:crearSerieRequest"/>
+      <output message="tns:crearSerieResponse"/>
+    </operation>
+
+    <operation name="actualizarSerie">
+      <input message="tns:actualizarSerieRequest"/>
+      <output message="tns:actualizarSerieResponse"/>
+    </operation>
+
+    <operation name="eliminarSerie">
+      <input message="tns:eliminarSerieRequest"/>
+      <output message="tns:eliminarSerieResponse"/>
+    </operation>
+
+  </portType>
+
+  <!-- BINDING -->
+  <binding name="MediaBinding" type="tns:MediaPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="listarPeliculas">
+      <soap:operation soapAction="listarPeliculas"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="buscarPelicula">
+      <soap:operation soapAction="buscarPelicula"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="crearPelicula">
+      <soap:operation soapAction="crearPelicula"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="actualizarPelicula">
+      <soap:operation soapAction="actualizarPelicula"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="eliminarPelicula">
+      <soap:operation soapAction="eliminarPelicula"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="listarSeries">
+      <soap:operation soapAction="listarSeries"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="buscarSerie">
+      <soap:operation soapAction="buscarSerie"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="crearSerie">
+      <soap:operation soapAction="crearSerie"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="actualizarSerie">
+      <soap:operation soapAction="actualizarSerie"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+    <operation name="eliminarSerie">
+      <soap:operation soapAction="eliminarSerie"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+
+  </binding>
+
+  <!-- SERVICE -->
+  <service name="MediaService">
+    <port name="MediaPort" binding="tns:MediaBinding">
+      <soap:address location="http://localhost:4002/wsdl"/>
+    </port>
+  </service>
+
+</definitions>
