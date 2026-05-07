@@ -3,34 +3,27 @@ CREATE DATABASE IF NOT EXISTS bd_peliculas_series;
 USE bd_peliculas_series;
 
 CREATE TABLE IF NOT EXISTS peliculas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(255) NOT NULL,
-    titulo_normalizado VARCHAR(255) NOT NULL UNIQUE,
-    descripcion TEXT,
-    genero VARCHAR(100),
-    director VARCHAR(255),
-    anio INT,
-    imagen_url TEXT,
-    rating DECIMAL(3,1),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(255) NOT NULL,
+  descripcion TEXT,
+  imagen VARCHAR(500),
+  genero VARCHAR(100),
+  anio INT,
+  duracion_minutos INT,
+  rating DECIMAL(3,1)
 );
 
 CREATE TABLE IF NOT EXISTS series (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(255) NOT NULL,
-    titulo_normalizado VARCHAR(255) NOT NULL UNIQUE,
-    descripcion TEXT,
-    genero VARCHAR(100),
-    temporadas INT,
-    anio_inicio INT,
-    anio_fin INT,
-    imagen_url TEXT,
-    rating DECIMAL(3,1),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(255) NOT NULL,
+  descripcion TEXT,
+  imagen VARCHAR(500),
+  genero VARCHAR(100),
+  anio INT,
+  temporadas INT,
+  capitulos INT,
+  rating DECIMAL(3,1)
 );
-
 INSERT INTO peliculas (
     titulo, titulo_normalizado, descripcion, genero, director, anio, imagen_url, rating
 )

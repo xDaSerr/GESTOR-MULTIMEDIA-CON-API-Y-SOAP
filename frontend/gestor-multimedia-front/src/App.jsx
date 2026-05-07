@@ -2,16 +2,17 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
+const RAWG_KEY = import.meta.env.VITE_RAWG_KEY;
 
 const valoresIniciales = {
   titulo: "",
   descripcion: "",
   genero: "",
   rating: "",
-
   plataforma: "",
   fecha_lanzamiento: "",
-  desarrollador: ""
+  desarrollador: "",
+  imagen_url: ""
 };
 
 function App() {
@@ -70,15 +71,62 @@ function App() {
     setEditandoId(null);
   }
 
-  function prepararPayload() {
+  async function buscarDatosVideojuegoRAWG(titulo) {
+    if (!RAWG_KEY) {
+      throw new Error("Falta configurar VITE_RAWG_KEY en el archivo .env del frontend");
+    }
+
+    const response = await fetch(
+      `https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(titulo)}&page_size=1`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Error al consultar RAWG");
+    }
+
+    const juego = data.results?.[0];
+
+    if (!juego) {
+      throw new Error("No se encontró el videojuego en RAWG");
+    }
+
+    let detalles = {};
+
+    if (juego.slug) {
+      const detallesResponse = await fetch(
+        `https://api.rawg.io/api/games/${juego.slug}?key=${RAWG_KEY}`
+      );
+
+      detalles = await detallesResponse.json();
+    }
+
+    return {
+      titulo: juego.name || titulo,
+      descripcion: detalles.description_raw || "Sin descripción",
+      genero: juego.genres?.[0]?.name || "Sin género",
+      plataforma: juego.platforms?.[0]?.platform?.name || "Sin plataforma",
+      fecha_lanzamiento: juego.released || null,
+      desarrollador: detalles.developers?.[0]?.name || "Sin desarrollador",
+      rating: juego.rating || null,
+      imagen_url: juego.background_image || ""
+    };
+  }
+
+  async function prepararPayload() {
     if (tipo === "VIDEOJUEGO") {
+      const datosRAWG = await buscarDatosVideojuegoRAWG(formulario.titulo);
+
       return {
-        titulo: formulario.titulo,
-        descripcion: formulario.descripcion,
-        genero: formulario.genero,
-        plataforma: formulario.plataforma,
-        fecha_lanzamiento: formulario.fecha_lanzamiento || null,
-        desarrollador: formulario.desarrollador
+        titulo: datosRAWG.titulo,
+        descripcion: datosRAWG.descripcion,
+        genero: datosRAWG.genero,
+        rating: datosRAWG.rating,
+        plataforma: datosRAWG.plataforma,
+        fecha_lanzamiento: datosRAWG.fecha_lanzamiento,
+        desarrollador: datosRAWG.desarrollador,
+        imagen_url: datosRAWG.imagen_url
       };
     }
 
@@ -110,7 +158,7 @@ function App() {
       setMensaje("");
 
       const ruta = rutaPorTipo[tipo];
-      const payload = prepararPayload();
+      const payload = await prepararPayload();
 
       const url = editandoId
         ? `${API_URL}/api/${ruta}/${editandoId}`
@@ -155,12 +203,12 @@ function App() {
       descripcion: item.descripcion || "",
       genero: item.genero || "",
       rating: item.rating || "",
-
       plataforma: item.plataforma || "",
       fecha_lanzamiento: item.fecha_lanzamiento
         ? String(item.fecha_lanzamiento).slice(0, 10)
         : "",
-      desarrollador: item.desarrollador || ""
+      desarrollador: item.desarrollador || "",
+      imagen_url: item.imagen_url || ""
     });
   }
 
@@ -228,6 +276,18 @@ function App() {
     }
   }
 
+  function resumirDescripcion(texto, limite = 150) {
+    if (!texto) {
+      return "Sin descripción";
+    }
+
+    if (texto.length <= limite) {
+      return texto;
+    }
+
+    return texto.slice(0, limite).trim() + "...";
+  }
+
   function cambiarTipo(nuevoTipo) {
     setTipo(nuevoTipo);
   }
@@ -238,7 +298,6 @@ function App() {
         <div>
           <p className="tag">Gestor multimedia</p>
           <h1>Videojuegos, películas y series</h1>
-          
         </div>
       </section>
 
@@ -295,70 +354,40 @@ function App() {
             onChange={manejarCambio}
             placeholder={
               tipo === "VIDEOJUEGO"
-                ? "Ejemplo: Halo Infinite"
+                ? "Ejemplo: Cyberpunk 2077"
                 : tipo === "PELICULA"
                 ? "Ejemplo: Superman"
                 : "Ejemplo: The Boys"
             }
           />
 
-          <label>Descripción</label>
-          <textarea
-            name="descripcion"
-            value={formulario.descripcion}
-            onChange={manejarCambio}
-            placeholder={
-              tipo === "VIDEOJUEGO"
-                ? "Descripción del videojuego"
-                : "Descripción opcional. Si la dejas vacía, se puede tomar de TMDB"
-            }
-          />
-
           {tipo === "VIDEOJUEGO" && (
-            <>
-              <label>Género</label>
-              <input
-                name="genero"
-                value={formulario.genero}
-                onChange={manejarCambio}
-                placeholder="Acción, terror, aventura..."
-              />
-
-              <label>Plataforma</label>
-              <input
-                name="plataforma"
-                value={formulario.plataforma}
-                onChange={manejarCambio}
-                placeholder="PC, Xbox, PlayStation..."
-              />
-
-              <label>Fecha de lanzamiento</label>
-              <input
-                type="date"
-                name="fecha_lanzamiento"
-                value={formulario.fecha_lanzamiento}
-                onChange={manejarCambio}
-              />
-
-              <label>Desarrollador</label>
-              <input
-                name="desarrollador"
-                value={formulario.desarrollador}
-                onChange={manejarCambio}
-                placeholder="343 Industries"
-              />
-            </>
-          )}
-
-          {tipo !== "VIDEOJUEGO" && (
             <p className="nota-form">
-              Los datos como imagen, género, año, duración, temporadas, capítulos
-              y rating se completan automáticamente con TMDB.
+              Solo escribe el nombre del videojuego. Los datos como imagen,
+              descripción, género, plataforma, fecha de lanzamiento, desarrollador
+              y rating se completan automáticamente con RAWG.
             </p>
           )}
 
+          {tipo !== "VIDEOJUEGO" && (
+            <>
+              <label>Descripción</label>
+              <textarea
+                name="descripcion"
+                value={formulario.descripcion}
+                onChange={manejarCambio}
+                placeholder="Descripción opcional. Si la dejas vacía, se puede tomar de TMDB"
+              />
+
+              <p className="nota-form">
+                Los datos como imagen, género, año, duración, temporadas, capítulos
+                y rating se completan automáticamente con TMDB.
+              </p>
+            </>
+          )}
+
           <div className="acciones-form">
-            <button type="submit">
+            <button type="submit" disabled={cargando}>
               {editandoId ? "Actualizar" : "Agregar"}
             </button>
 
@@ -397,7 +426,7 @@ function App() {
                 <div className="card-info">
                   <h3>{item.titulo}</h3>
 
-                  <p>{item.descripcion || "Sin descripción"}</p>
+                  <p>{resumirDescripcion(item.descripcion, 150)}</p>
 
                   {item.genero && <small>Género: {item.genero}</small>}
 
